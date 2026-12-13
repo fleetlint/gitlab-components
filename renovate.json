@@ -1,6 +1,17 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended", "helpers:pinGitHubActionDigests", ":semanticCommits"],
+  "automerge": true,
+  "platformAutomerge": false,
+  "minimumReleaseAge": "3 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "packageRules": [
+    {
+      "description": "Our own release: no need to wait",
+      "matchPackageNames": ["fleetlint/fleetlint"],
+      "minimumReleaseAge": null
+    }
+  ],
   "customManagers": [
     {
       "customType": "regex",
