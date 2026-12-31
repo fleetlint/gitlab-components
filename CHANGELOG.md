@@ -5,6 +5,12 @@ Format: Keep a Changelog. Versioning: Semantic Versioning, independent of fleetl
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-31
+
+### Changed
+
+- Installs fleetlint v0.12.0 by default (0.2.0 installed v0.11.0). Since then Terraform, Helm, Ansible, Swift and Elixir are stacks, and `fix` writes task runner files with working commands. A tier, stack list, task runner or rule override set for a directory both under `scopes:` and in its nested file is a configuration error, as are settings a scope never read; subprojects two directories down are checked, so a repository without `scopes:` may report more. Set `version` to stay on an older release.
+
 ### Fixed
 
 - Code Quality entries of a finding in a subproject name its file from the project's root, and so do those of a run with `path` set to a directory inside the repository, with fleetlint v0.12.0 and newer too. Before, they pointed to files that do not exist, and the same finding in two subprojects had one fingerprint.
