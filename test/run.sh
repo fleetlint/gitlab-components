@@ -87,3 +87,23 @@ job onboarding main token pr=true || fail "onboarding: gated or failed" onboardi
 grep -q "^stub: fleetlint -C . init --pr" "$work/onboarding.log" || fail "pr: no onboarding merge request for a project without a configuration" onboarding
 grep -q "not gated" "$work/onboarding.log" || fail "pr: the onboarding run was gated" onboarding
 echo "pr: onboards a project without a configuration, without gating it"
+
+# paths <name> <fleetlint version of the report> <path> <root finding's file> <subproject finding's file>
+paths() {
+  report_version=$2
+  eval "prepare_$1() { stub_report \"\$1\"; }"
+  job "$1" main "" path="$3" || fail "$1: failed" "$1"
+  jq -e --arg want "$4 $5" 'map(.location.path) | join(" ") == $want' "$work/$1/gl-code-quality-report.json" >/dev/null ||
+    fail "$1: $(jq -c 'map(.location.path)' "$work/$1/gl-code-quality-report.json"), want $4 $5" "$1"
+  jq -e 'map(.fingerprint) | unique | length == 2' "$work/$1/gl-code-quality-report.json" >/dev/null || fail "$1: two findings share a fingerprint" "$1"
+}
+stub_report() {
+  mkdir -p "$1/web"
+  printf '{"tool": {"version": "%s"}, "results": [
+    {"status": "fail", "severity": "error", "rule": {"id": "r"}, "findings": [{"path": "a.yml", "line": 3, "message": "m"}]},
+    {"status": "fail", "severity": "error", "scope": "web", "rule": {"id": "r"}, "findings": [{"path": "a.yml", "line": 3, "message": "m"}]}]}' "$report_version" >"$1/stub-report.json"
+}
+paths old v0.11.1 test test/a.yml test/web/a.yml
+paths new v0.12.0 web a.yml web/a.yml
+paths root v0.12.0 . a.yml web/a.yml
+echo "paths: name the files from the project's root"
