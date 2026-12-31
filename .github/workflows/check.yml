@@ -1,0 +1,32 @@
+name: check
+on:
+  push:
+    branches: [main]
+    tags: ["*"]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"   # weekly: the image and the install script change without a commit here
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  components: # the branch rules require this name
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0          # gitleaks reads the history
+          persist-credentials: false
+      # The tools of mise.toml, checked against mise.lock.
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: 2026.12.0
+          sha256: b917962e5d89fb23b9b7ae313bcae836b8270f52a8627b2c62451bb36db0615c
+          cache_save: ${{ github.ref == 'refs/heads/main' }}
+      - run: make check

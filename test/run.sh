@@ -48,7 +48,10 @@ job() {
 
 # GitLab refuses a component whose spec description is longer than 256 characters.
 len=$(awk '/^---$/ {exit} {print}' templates/fleetlint.yml | yq '.spec.description | length')
-[ "$len" -le 256 ] || { echo "spec description: $len characters, GitLab allows 256" >&2; exit 1; }
+[ "$len" -le 256 ] || {
+  echo "spec description: $len characters, GitLab allows 256" >&2
+  exit 1
+}
 
 fail() {
   echo "$1" >&2
@@ -61,8 +64,9 @@ jq -e 'type == "array"' "$work/check/gl-code-quality-report.json" >/dev/null
 jq -e '.summary' "$work/check/fleetlint.json" >/dev/null
 echo "check: ran, wrote the Code Quality report"
 
+prepare_gate() { rm "$1/.pre-commit-config.yaml"; }
 if job gate main "" || ! grep -q "^FAIL " "$work/gate.log"; then
-  fail "gate: passed at fail-on error, though the project has error findings" gate
+  fail "gate: passed at fail-on error, though the project has no hooks" gate
 fi
 echo "gate: fails at fail-on error"
 
