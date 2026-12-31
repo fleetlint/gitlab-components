@@ -4,6 +4,15 @@ A GitLab CI/CD component for [fleetlint](https://fleetlint.org): it checks a pro
 
 The inputs are described in the [CI/CD catalog](https://gitlab.com/explore/catalog/fleetlint/components). Versions are below.
 
+## Quickstart
+
+Add this to `.gitlab-ci.yml`; every pipeline then checks the project and fails on error findings:
+
+```yaml
+include:
+  - component: gitlab.com/fleetlint/components/fleetlint@0.3.0
+```
+
 ## Components
 
 ### fleetlint
@@ -48,6 +57,12 @@ The component has its own versions (semantic versioning, [CHANGELOG.md](CHANGELO
 | 0.2.0 | fleetlint v0.11.0 | `pr`: fleetlint 0.9.0 or newer |
 | 0.1.0 | fleetlint v0.9.0 | `pr`: fleetlint 0.9.0 or newer |
 
+## Architecture
+
+- `templates/fleetlint.yml` is the component: its inputs, and one job that installs fleetlint, checks the project, turns the JSON report into GitLab's Code Quality format with `jq`, and opens the merge request when `pr` is set. It runs in a plain Alpine image, so there is no image to maintain.
+- `test/run.sh` renders the template and runs the job in that image; `test/stub/fleetlint` answers the commands that need a forge.
+- GitHub is the source. `.github/workflows/mirror.yml` pushes `main` and the tags to gitlab.com, where `.gitlab-ci.yml` runs the component on its own project and publishes a version tag to the catalog.
+
 ## Contribute
 
-The source is [github.com/fleetlint/gitlab-components](https://github.com/fleetlint/gitlab-components), mirrored to [gitlab.com/fleetlint/components](https://gitlab.com/fleetlint/components); a version tag pushed there runs the release job, which publishes it to the catalog. `test/run.sh` runs the job in its image the way a runner does, with a stub for the commands that need a forge (needs `yq` and docker, or `CONTAINER=podman`). A release dates the `[Unreleased]` section of CHANGELOG.md and tags its number without a `v`; the release job takes that section as the notes.
+The source is [github.com/fleetlint/gitlab-components](https://github.com/fleetlint/gitlab-components), mirrored to [gitlab.com/fleetlint/components](https://gitlab.com/fleetlint/components); a version tag pushed there runs the release job, which publishes it to the catalog. See [CONTRIBUTING.md](CONTRIBUTING.md) for the setup and the checks. A release dates the `[Unreleased]` section of CHANGELOG.md and tags its number without a `v`; the release job takes that section as the notes.

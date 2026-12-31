@@ -1,3 +1,18 @@
 version: 1
 extends:
   - fleetlint:recommended
+facts:
+  tier: 1
+  visibility: public
+  artifacts: [] # a release is a catalog version and its notes, without files
+overrides:
+  changelog/generator-configured: { enabled: false, reason: "the changelog is written by hand; the release job takes its section as the notes" }
+  ci/sast: { enabled: false, reason: "one YAML template and a test script; shellcheck and actionlint cover them" }
+  docs/adr-directory: { enabled: false, reason: "one component; the README explains the decisions" }
+  quality/duplication-gate: { enabled: false, reason: "one template, nothing to duplicate" }
+exceptions:
+  - rule: release/checksums
+    reason: a release has no files; the component is used from the catalog or by tag
+  - rule: ci/actions-pinned
+    match: .gitlab-ci.yml
+    reason: the pipeline tests the component of its own commit, and $CI_COMMIT_SHA is that commit's SHA
