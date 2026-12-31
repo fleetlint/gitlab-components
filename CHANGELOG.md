@@ -5,6 +5,10 @@ Format: Keep a Changelog. Versioning: Semantic Versioning, independent of fleetl
 
 ## [Unreleased]
 
+### Fixed
+
+- Code Quality entries of a finding in a subproject name its file from the project's root, and so do those of a run with `path` set to a directory inside the repository, with fleetlint v0.12.0 and newer too. Before, they pointed to files that do not exist, and the same finding in two subprojects had one fingerprint.
+
 ## [0.2.0] - 2026-11-15
 
 ### Changed

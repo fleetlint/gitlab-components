@@ -58,14 +58,20 @@ spec:
   script:
     - fleetlint -C "$FLEETLINT_PATH" check --format json --fail-on never > fleetlint.json
     # GitLab's Code Quality format: one entry per finding, located when the finding has a path.
-    - prefix=""; [ "$FLEETLINT_PATH" = . ] || prefix="${FLEETLINT_PATH%/}/"
+    # Its path is relative to the subproject (scope), and that to the project's root since fleetlint 0.12, to the path given before.
+    - |
+      prefix="${FLEETLINT_PATH%/}/"
+      if jq -e '.tool.version | test("^v0\\.([0-9]|1[01])\\.") | not' fleetlint.json >/dev/null; then
+        prefix="${prefix%"$(git -C "$FLEETLINT_PATH" rev-parse --show-prefix)"}"
+      fi
+      prefix="${prefix#./}"
     - |
       jq --arg prefix "$prefix" '[.results[] | select(.status == "fail") | . as $r
         | (if (.findings // []) | length > 0 then .findings[] else {message: $r.rule.title} end)
         | {description: "\($r.rule.id): \(.message)", check_name: $r.rule.id,
-           fingerprint: ("\($r.rule.id)|\(.path // "")|\(.line // 0)|\(.message)" | @base64),
+           fingerprint: ("\(if $r.scope then $r.scope + "|" else "" end)\($r.rule.id)|\(.path // "")|\(.line // 0)|\(.message)" | @base64),
            severity: ({"error": "major", "warning": "minor"}[$r.severity] // "info"),
-           location: {path: ($prefix + (.path // ".fleetlint.yaml")), lines: {begin: ((.line // 0) | if . > 0 then . else 1 end)}}}]' fleetlint.json > gl-code-quality-report.json
+           location: {path: ($prefix + (if .path then (if $r.scope then $r.scope + "/" else "" end) + .path else ".fleetlint.yaml" end)), lines: {begin: ((.line // 0) | if . > 0 then . else 1 end)}}}]' fleetlint.json > gl-code-quality-report.json
     - |
       if [ "$propose" = true ]; then
         # fleetlint pushes with FLEETLINT_TOKEN, not the job token in the clone URL.
