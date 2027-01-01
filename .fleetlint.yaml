@@ -13,6 +13,3 @@ overrides:
 exceptions:
   - rule: release/checksums
     reason: a release has no files; the component is used from the catalog or by tag
-  - rule: ci/actions-pinned
-    match: .gitlab-ci.yml
-    reason: the pipeline tests the component of its own commit, and $CI_COMMIT_SHA is that commit's SHA

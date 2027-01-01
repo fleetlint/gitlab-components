@@ -5,6 +5,12 @@ Format: Keep a Changelog. Versioning: Semantic Versioning, independent of fleetl
 
 ## [Unreleased]
 
+## [0.4.0] - 2027-01-01
+
+### Changed
+
+- Installs fleetlint v0.13.1 by default (0.3.0 installed v0.12.0), with catalog 0.10.0. Rules that read source code also read Elixir and Terraform files, so a repository with such files may report more; the environments of a Hugo site no longer count as subprojects. Set `version` to stay on an older release.
+
 ## [0.3.0] - 2026-12-31
 
 ### Changed

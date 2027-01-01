@@ -50,50 +50,50 @@ url_api = "https://api.github.com/repos/rhysd/actionlint/releases/assets/3849249
 provenance = "github-attestations"
 
 [[tools."github:fleetlint/fleetlint"]]
-version = "0.12.0"
+version = "0.13.1"
 backend = "github:fleetlint/fleetlint"
-specifiers = ["0.12.0"]
+specifiers = ["0.13.1"]
 
 [tools."github:fleetlint/fleetlint"."platforms.linux-arm64"]
-checksum = "sha256:ca232c24b2d394803ac7d0d21b74a21d328956166151e66b7edf6886c69c1095"
-url = "https://github.com/fleetlint/fleetlint/releases/download/v0.12.0/fleetlint_0.12.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/fleetlint/fleetlint/releases/assets/978061795"
+checksum = "sha256:0c64c20f4b41b5cb4cf3e458d91e751ba4ca71b72aa58dca37101a3bf660cf71"
+url = "https://github.com/fleetlint/fleetlint/releases/download/v0.13.1/fleetlint_0.13.1_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/fleetlint/fleetlint/releases/assets/984388202"
 provenance = "github-attestations"
 
 [tools."github:fleetlint/fleetlint"."platforms.linux-arm64-musl"]
-checksum = "sha256:ca232c24b2d394803ac7d0d21b74a21d328956166151e66b7edf6886c69c1095"
-url = "https://github.com/fleetlint/fleetlint/releases/download/v0.12.0/fleetlint_0.12.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/fleetlint/fleetlint/releases/assets/978061795"
+checksum = "sha256:0c64c20f4b41b5cb4cf3e458d91e751ba4ca71b72aa58dca37101a3bf660cf71"
+url = "https://github.com/fleetlint/fleetlint/releases/download/v0.13.1/fleetlint_0.13.1_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/fleetlint/fleetlint/releases/assets/984388202"
 provenance = "github-attestations"
 
 [tools."github:fleetlint/fleetlint"."platforms.linux-x64"]
-checksum = "sha256:f60e3a53dd1d85eee21a3ac57687c89e8bfa31726049dc0baa915a33c4ee0b41"
-url = "https://github.com/fleetlint/fleetlint/releases/download/v0.12.0/fleetlint_0.12.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/fleetlint/fleetlint/releases/assets/978061793"
+checksum = "sha256:f111c3de48347c9ecea520de5109e150695ef8e54b99473db48d3b09bd7bd103"
+url = "https://github.com/fleetlint/fleetlint/releases/download/v0.13.1/fleetlint_0.13.1_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/fleetlint/fleetlint/releases/assets/984388316"
 provenance = "github-attestations"
 
 [tools."github:fleetlint/fleetlint"."platforms.linux-x64-musl"]
-checksum = "sha256:f60e3a53dd1d85eee21a3ac57687c89e8bfa31726049dc0baa915a33c4ee0b41"
-url = "https://github.com/fleetlint/fleetlint/releases/download/v0.12.0/fleetlint_0.12.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/fleetlint/fleetlint/releases/assets/978061793"
+checksum = "sha256:f111c3de48347c9ecea520de5109e150695ef8e54b99473db48d3b09bd7bd103"
+url = "https://github.com/fleetlint/fleetlint/releases/download/v0.13.1/fleetlint_0.13.1_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/fleetlint/fleetlint/releases/assets/984388316"
 provenance = "github-attestations"
 
 [tools."github:fleetlint/fleetlint"."platforms.macos-arm64"]
-checksum = "sha256:c29228af73c7b87c6f5fcce94223bee335159ae6f37f9adb09c5c2b129ecc76f"
-url = "https://github.com/fleetlint/fleetlint/releases/download/v0.12.0/fleetlint_0.12.0_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/fleetlint/fleetlint/releases/assets/978061930"
+checksum = "sha256:5073767d16eb49d510c21ba64cf8ba7e84d0eb15c38a7457505f8826357376f7"
+url = "https://github.com/fleetlint/fleetlint/releases/download/v0.13.1/fleetlint_0.13.1_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/fleetlint/fleetlint/releases/assets/984388203"
 provenance = "github-attestations"
 
 [tools."github:fleetlint/fleetlint"."platforms.macos-x64"]
-checksum = "sha256:0d5ebc86e41c1be6000d118b3281638856b74386d70594191a29d558826e115c"
-url = "https://github.com/fleetlint/fleetlint/releases/download/v0.12.0/fleetlint_0.12.0_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/fleetlint/fleetlint/releases/assets/978061958"
+checksum = "sha256:659bb59dc8bcf27e3e79de3fb825d7dbab1e4ff02c63bdd3f134158fb6123554"
+url = "https://github.com/fleetlint/fleetlint/releases/download/v0.13.1/fleetlint_0.13.1_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/fleetlint/fleetlint/releases/assets/984388204"
 provenance = "github-attestations"
 
 [tools."github:fleetlint/fleetlint"."platforms.windows-x64"]
-checksum = "sha256:93d623d048b9ce4be417216c210a01cb5dce22e5b5bd5705d811a98110eea624"
-url = "https://github.com/fleetlint/fleetlint/releases/download/v0.12.0/fleetlint_0.12.0_windows_amd64.zip"
-url_api = "https://api.github.com/repos/fleetlint/fleetlint/releases/assets/978061790"
+checksum = "sha256:01d342a4702432f5514f3b887c718fa35950c03909d49e913944bfc3a2aa5a4a"
+url = "https://github.com/fleetlint/fleetlint/releases/download/v0.13.1/fleetlint_0.13.1_windows_amd64.zip"
+url_api = "https://api.github.com/repos/fleetlint/fleetlint/releases/assets/984388208"
 provenance = "github-attestations"
 
 [[tools.gitleaks]]

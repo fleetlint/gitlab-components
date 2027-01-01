@@ -10,7 +10,7 @@ Add this to `.gitlab-ci.yml`; every pipeline then checks the project and fails o
 
 ```yaml
 include:
-  - component: gitlab.com/fleetlint/components/fleetlint@0.3.0
+  - component: gitlab.com/fleetlint/components/fleetlint@0.4.0
 ```
 
 ## Components
@@ -19,7 +19,7 @@ include:
 
 ```yaml
 include:
-  - component: gitlab.com/fleetlint/components/fleetlint@0.3.0
+  - component: gitlab.com/fleetlint/components/fleetlint@0.4.0
     inputs:
       fail-on: warning
       pr: true
@@ -42,7 +42,7 @@ A component can only be included from the instance it is published on. On a self
 
 ```yaml
 include:
-  - remote: https://raw.githubusercontent.com/fleetlint/gitlab-components/0.3.0/templates/fleetlint.yml
+  - remote: https://raw.githubusercontent.com/fleetlint/gitlab-components/0.4.0/templates/fleetlint.yml
     inputs:
       fail-on: warning
 ```
@@ -53,6 +53,7 @@ The component has its own versions (semantic versioning, [CHANGELOG.md](CHANGELO
 
 | Component | Installs by default | Needs |
 |---|---|---|
+| 0.4.0 | fleetlint v0.13.1 | `pr`: fleetlint 0.9.0 or newer |
 | 0.3.0 | fleetlint v0.12.0 | `pr`: fleetlint 0.9.0 or newer |
 | 0.2.0 | fleetlint v0.11.0 | `pr`: fleetlint 0.9.0 or newer |
 | 0.1.0 | fleetlint v0.9.0 | `pr`: fleetlint 0.9.0 or newer |
